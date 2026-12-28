@@ -110,9 +110,9 @@ gsap.to('.bc',{yPercent:0,opacity:1,duration:1,stagger:.06,ease:'power4.out',del
 gsap.to('#pose',{y:0,opacity:1,scale:1,duration:1.3,ease:'power3.out',delay:.8});
 gsap.to('.ringt,#orb,.hl,.hr,.mc',{opacity:1,duration:1,stagger:.1,delay:1.3})}});
 var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=110%',scrub:.6,pin:true}});
-tl.to('#pose',{y:-70,scale:.9,transformOrigin:'50% 100%',ease:'none'},0).to('#big',{scale:1.25,opacity:.2,ease:'none'},0).to('.disc',{scale:1.5,opacity:.3,ease:'none'},0).to('.ringt',{scale:1.4,opacity:0,ease:'none'},0).to('#orb',{scale:1.5,opacity:0,ease:'none'},0).to('.hl,.hr,.mc',{opacity:0},0);
-var hero=document.getElementById('hero'),sx=gsap.quickTo('#pose','x',{duration:.9}),bx=gsap.quickTo('#big','x',{duration:1.2});
-addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5;hero.style.setProperty('--sx',e.clientX+'px');hero.style.setProperty('--sy',e.clientY+'px');if(e.pointerType==='mouse'){sx(x*24);bx(x*-40)}});
+tl.to('#pose',{y:-24,scale:.98,transformOrigin:'50% 100%',ease:'none'},0).to('#big',{scale:1.25,opacity:.2,ease:'none'},0).to('.disc',{scale:1.5,opacity:.3,ease:'none'},0).to('.ringt',{scale:1.4,opacity:0,ease:'none'},0).to('#orb',{scale:1.5,opacity:0,ease:'none'},0).to('.hl,.hr,.mc',{opacity:0},0);
+var hero=document.getElementById('hero'),bx=gsap.quickTo('#big','x',{duration:1.2});
+addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5;hero.style.setProperty('--sx',e.clientX+'px');hero.style.setProperty('--sy',e.clientY+'px');if(e.pointerType==='mouse')bx(x*-40)});
 })();
 $('.tools').forEach(g=>gsap.from(g.children,{y:90,opacity:0,rotate:8,scale:.8,duration:.9,stagger:.09,ease:'back.out(1.6)',scrollTrigger:{trigger:g,start:'top 88%',once:true}}));
 $('.sk span').forEach(e=>gsap.from(e,{y:40,opacity:0,duration:.7,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 94%',once:true}}));
